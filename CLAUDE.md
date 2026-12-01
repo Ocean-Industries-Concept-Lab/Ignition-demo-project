@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-This repository holds the **Ignition 8.3 projects** offered on the OpenBridge module's Config page.
+This repository holds the **Ignition 8.3 projects** offered on the OpenBridge module's Demos, Templates and Tutorials pages.
 Each folder under `demos/`, `templates/` and `tutorials/` is one self-sufficient project with its
 own `project.json` and an `item.json` describing it. See `README.md` for adding an item and for
 syncing one into a Gateway's projects folder. The repo root is not a project.

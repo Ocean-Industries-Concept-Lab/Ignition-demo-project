@@ -1,7 +1,16 @@
 # Ignition-demo-project
 
-The demos, templates and tutorials offered on the OpenBridge module's Config page. Users install
-only the items they need. Each item is a self-sufficient Ignition project.
+The demos, templates and tutorials that can be installed from the OpenBridge module's pages in the
+Ignition 8.3 gateway. Users install only the items they need, and nothing is installed
+automatically. Each item is a self-sufficient Ignition project. `kind` decides its page:
+
+| Folder       | `kind`     | Gateway page           |
+| ------------ | ---------- | ---------------------- |
+| `demos/`     | `demo`     | OpenBridge > Demos     |
+| `templates/` | `template` | OpenBridge > Templates |
+| `tutorials/` | `tutorial` | OpenBridge > Tutorials |
+
+An installed project is never overwritten. Ignition 8.1 gateways have none of these pages.
 
 ```text
 demos/<name>/       runnable applications
@@ -21,7 +30,7 @@ scripts/            builds and tests the release bundle
      "id": "my-item",
      "kind": "template",
      "title": "My template",
-     "description": "Shown on the Config page.",
+     "description": "Shown on the item's card.",
      "projectName": "OpenBridge_my_template",
      "runnable": false,
      "image": "preview.png",
@@ -32,12 +41,17 @@ scripts/            builds and tests the release bundle
    `kind` must match the root folder (`demo`, `template` or `tutorial`). `id` uses lowercase
    letters, digits and hyphens. `projectName` uses letters, digits and underscores. Both must be
    unique. `image`, `imageAlt`, `tags` and `docsUrl` are optional, but an image needs `imageAlt`.
-   `docsUrl` must start with `https://`; the Config page shows it as a link on the item's card
+   `docsUrl` must start with `https://`; it is shown as a link on the item's card
    ("Follow the tutorial" for a tutorial, "Read the docs" otherwise).
 
    A `runnable` item is installed with its inheritable flag off. `tags` is the path of a tag export
    in the item's `tags/` folder. An item with tags must be runnable. Its tags are imported into the
    `OpenBridge_demo` provider and its bindings are pointed there.
+
+   All items share that provider, and tags that already exist are kept. Give a new item's tags a
+   folder of their own, or tags with the same path as another item's are silently left out.
+   Changing a tag here does not change it on gateways that already have it. For an item with tags,
+   the module asks the user to confirm the install and explains how to remove the provider.
 3. Check it. Only files tracked by git are packaged, so `git add` the item first:
 
    ```bash

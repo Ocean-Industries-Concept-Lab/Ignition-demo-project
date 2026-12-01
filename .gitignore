@@ -52,7 +52,7 @@ docs/superpowers
 
 .env.local
 
-# Config page card images
+# Card images
 !demos/*/preview.png
 !templates/*/preview.png
 !tutorials/*/preview.png
