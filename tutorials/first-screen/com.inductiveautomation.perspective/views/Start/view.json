@@ -1,0 +1,62 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 600,
+      "width": 1000
+    }
+  },
+  "root": {
+    "type": "openbridge.manual.connector-diagram",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "userToolbar": {
+        "showViewModeToggle": false,
+        "showLegend": false,
+        "showTagToggle": false,
+        "showReadoutToggle": false
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "x": 16,
+          "y": 16,
+          "width": 800,
+          "height": 32
+        },
+        "props": {
+          "text": "Your first OpenBridge screen",
+          "style": {
+            "classes": "font/title text-color/element-active"
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Instructions"
+        },
+        "position": {
+          "x": 16,
+          "y": 52,
+          "width": 1200,
+          "height": 24
+        },
+        "props": {
+          "text": "Drop the tank, pump, valve and readouts onto this diagram. Follow the tutorial at docs.openstudio.no/tutorials/first-screen.",
+          "style": {
+            "classes": "font/body text-color/element-neutral"
+          }
+        }
+      }
+    ]
+  }
+}
