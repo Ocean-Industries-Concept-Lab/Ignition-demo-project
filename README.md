@@ -59,6 +59,8 @@ scripts/            builds and tests the release bundle
    python3 -I scripts/build_catalog.py --version local --out /tmp/openbridge-content
    ```
 
+   The **Check** workflow runs both on every pull request, and checks that every JSON file parses.
+
 4. Run the **Release** workflow, then pin the new release in the module's
    `gateway/build.gradle.kts`. The item reaches users with the next module release.
 
