@@ -1,0 +1,179 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 600,
+      "width": 1000
+    }
+  },
+  "root": {
+    "type": "openbridge.manual.connector-diagram",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "userToolbar": {
+        "showViewModeToggle": true,
+        "showLegend": true,
+        "showTagToggle": false,
+        "showReadoutToggle": false
+      },
+      "viewMode": "medium"
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "x": 16,
+          "y": 16,
+          "width": 800,
+          "height": 32
+        },
+        "props": {
+          "text": "OpenBridge P&ID screen: draw the pipes",
+          "style": {
+            "classes": "font/title text-color/element-active"
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Instructions"
+        },
+        "position": {
+          "x": 16,
+          "y": 52,
+          "width": 960,
+          "height": 24
+        },
+        "props": {
+          "text": "Draw the pipes between the tanks and valves. Follow the tutorial at docs.openstudio.no/tutorials/pid-flow.",
+          "style": {
+            "classes": "font/body text-color/element-neutral"
+          }
+        }
+      },
+      {
+        "type": "automation.automation-tank.automation-tank",
+        "meta": {
+          "name": "FeedTank"
+        },
+        "position": {
+          "x": 96,
+          "y": 192,
+          "width": 168,
+          "height": 216
+        },
+        "props": {
+          "tag": "T01",
+          "max": 100,
+          "type": "atmospheric"
+        },
+        "propConfig": {
+          "props.value": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[OpenBridge_demo]Tutorials/pid-flow/FeedLevel",
+                "fallbackDelay": 2.5
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "automation.valve.valve",
+        "meta": {
+          "name": "FeedValve"
+        },
+        "position": {
+          "x": 384,
+          "y": 276,
+          "width": 48,
+          "height": 48
+        },
+        "props": {
+          "valveType": "digital",
+          "tag": "V01",
+          "hasTag": true
+        },
+        "propConfig": {
+          "props.open": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[OpenBridge_demo]Tutorials/pid-flow/FeedValveOpen",
+                "fallbackDelay": 2.5
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "automation.automation-tank.automation-tank",
+        "meta": {
+          "name": "ReceiverTank"
+        },
+        "position": {
+          "x": 552,
+          "y": 192,
+          "width": 168,
+          "height": 216
+        },
+        "props": {
+          "tag": "T02",
+          "max": 100,
+          "type": "atmospheric"
+        },
+        "propConfig": {
+          "props.value": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[OpenBridge_demo]Tutorials/pid-flow/ReceiverLevel",
+                "fallbackDelay": 2.5
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "automation.valve.valve",
+        "meta": {
+          "name": "DrainValve"
+        },
+        "position": {
+          "x": 792,
+          "y": 276,
+          "width": 48,
+          "height": 48
+        },
+        "props": {
+          "valveType": "digital",
+          "tag": "V02",
+          "hasTag": true
+        },
+        "propConfig": {
+          "props.open": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[OpenBridge_demo]Tutorials/pid-flow/DrainValveOpen",
+                "fallbackDelay": 2.5
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
