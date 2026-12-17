@@ -1,0 +1,46 @@
+name: Check
+
+# Runs the catalog tests, builds the catalog, and checks that every tracked
+# JSON file parses.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the catalog build
+        run: python3 -I scripts/test_build_catalog.py
+
+      - name: Build the catalog
+        run: |
+          set -euo pipefail
+          python3 -I scripts/build_catalog.py --version ci --out "$RUNNER_TEMP/dist"
+          unzip -l "$RUNNER_TEMP/dist/OpenBridge_content_ci.zip" | awk '{print $4}' | grep -qx 'catalog.json'
+          unzip -l "$RUNNER_TEMP/dist/OpenBridge_demo_ci.zip" | awk '{print $4}' | grep -qx 'project.json'
+
+      - name: Check that every JSON file parses
+        run: |
+          git ls-files -z '*.json' | python3 -I -c '
+          import json, sys
+          bad = 0
+          for path in sys.stdin.read().split("\0"):
+              if not path:
+                  continue
+              try:
+                  with open(path, encoding="utf-8") as f:
+                      json.load(f)
+              except (ValueError, UnicodeDecodeError) as e:
+                  print(f"::error file={path}::{e}")
+                  bad += 1
+          sys.exit(1 if bad else 0)
+          '
