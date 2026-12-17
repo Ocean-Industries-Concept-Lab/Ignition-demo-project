@@ -1,0 +1,55 @@
+{
+  "name": "",
+  "tagType": "Provider",
+  "tags": [
+    {
+      "name": "Tutorials",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "pid-flow",
+          "tagType": "Folder",
+          "tags": [
+            {
+              "name": "FeedLevel",
+              "tagType": "AtomicTag",
+              "valueSource": "expr",
+              "dataType": "Float8",
+              "expression": "60 + 30 * sin(2 * 3.14159265 * (toMillis(now(1000)) % 120000) / 120000.0)",
+              "engUnit": "%"
+            },
+            {
+              "name": "ReceiverLevel",
+              "tagType": "AtomicTag",
+              "valueSource": "expr",
+              "dataType": "Float8",
+              "expression": "40 + 25 * sin(2 * 3.14159265 * (toMillis(now(1000)) % 90000) / 90000.0)",
+              "engUnit": "%"
+            },
+            {
+              "name": "FeedValveOpen",
+              "tagType": "AtomicTag",
+              "valueSource": "memory",
+              "dataType": "Boolean",
+              "value": true
+            },
+            {
+              "name": "DrainValveOpen",
+              "tagType": "AtomicTag",
+              "valueSource": "memory",
+              "dataType": "Boolean",
+              "value": true
+            },
+            {
+              "name": "Medium",
+              "tagType": "AtomicTag",
+              "valueSource": "expr",
+              "dataType": "String",
+              "expression": "if((toMillis(now(1000)) % 60000) < 30000, \"neutral\", \"alum\")"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

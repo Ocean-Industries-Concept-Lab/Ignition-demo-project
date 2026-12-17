@@ -1,0 +1,12 @@
+{
+  "pages": {
+    "/": {
+      "title": "P&ID flow: start",
+      "viewPath": "Start"
+    },
+    "/finished": {
+      "title": "P&ID flow: finished",
+      "viewPath": "Finished"
+    }
+  }
+}
