@@ -106,7 +106,7 @@
           "height": 32
         },
         "props": {
-          "text": "P&ID flow",
+          "text": "OpenBridge P&ID screen",
           "style": {
             "classes": "font/title text-color/element-active"
           }

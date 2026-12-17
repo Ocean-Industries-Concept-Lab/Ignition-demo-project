@@ -1,11 +1,11 @@
 {
   "pages": {
     "/": {
-      "title": "P&ID flow: start",
+      "title": "OpenBridge P&ID screen: start",
       "viewPath": "Start"
     },
     "/finished": {
-      "title": "P&ID flow: finished",
+      "title": "OpenBridge P&ID screen: finished",
       "viewPath": "Finished"
     }
   }

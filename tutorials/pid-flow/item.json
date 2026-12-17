@@ -1,7 +1,7 @@
 {
   "id": "pid-flow",
   "kind": "tutorial",
-  "title": "P&ID flow: pipes, mediums and flow",
+  "title": "OpenBridge P&ID screen",
   "description": "Step-by-step tutorial for engineers who know the basics of the Designer: draw pipes between tanks and valves in a connector diagram, give them mediums and sizes, and see the flow follow the valves and simulated tags.",
   "projectName": "OpenBridge_tutorial_pid_flow",
   "runnable": true,

@@ -34,7 +34,7 @@
           "height": 32
         },
         "props": {
-          "text": "P&ID flow: draw the pipes",
+          "text": "OpenBridge P&ID screen: draw the pipes",
           "style": {
             "classes": "font/title text-color/element-active"
           }
