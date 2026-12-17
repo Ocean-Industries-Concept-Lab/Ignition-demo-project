@@ -6,5 +6,7 @@
   "projectName": "OpenBridge_tutorial_pid_flow",
   "runnable": true,
   "tags": "tags/tags.json",
-  "docsUrl": "https://docs.openstudio.no/tutorials/pid-flow/"
+  "docsUrl": "https://docs.openstudio.no/tutorials/pid-flow/",
+  "image": "preview.png",
+  "imageAlt": "A P&ID screen with two tanks and two valves joined by pipes: blue water pipes, one orange alum pipe, and flow arrows"
 }

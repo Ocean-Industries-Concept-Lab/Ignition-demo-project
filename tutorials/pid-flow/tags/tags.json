@@ -41,6 +41,13 @@
               "value": true
             },
             {
+              "name": "BypassValveOpen",
+              "tagType": "AtomicTag",
+              "valueSource": "memory",
+              "dataType": "Boolean",
+              "value": false
+            },
+            {
               "name": "Medium",
               "tagType": "AtomicTag",
               "valueSource": "expr",

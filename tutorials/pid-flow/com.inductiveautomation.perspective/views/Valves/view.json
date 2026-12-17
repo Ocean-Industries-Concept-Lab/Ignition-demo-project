@@ -1,0 +1,150 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 600,
+      "width": 1000
+    }
+  },
+  "root": {
+    "type": "openbridge.manual.connector-diagram",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "userToolbar": {
+        "showViewModeToggle": true,
+        "showLegend": true,
+        "showTagToggle": false,
+        "showReadoutToggle": false
+      },
+      "viewMode": "medium"
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "x": 16,
+          "y": 16,
+          "width": 800,
+          "height": 32
+        },
+        "props": {
+          "text": "OpenBridge P&ID screen: source and sink",
+          "style": {
+            "classes": "font/title text-color/element-active"
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Instructions"
+        },
+        "position": {
+          "x": 16,
+          "y": 52,
+          "width": 960,
+          "height": 24
+        },
+        "props": {
+          "text": "Draw a pipe from a source, through the valves, to a sink. Follow the tutorial at docs.openstudio.no/tutorials/pid-flow.",
+          "style": {
+            "classes": "font/body text-color/element-neutral"
+          }
+        }
+      },
+      {
+        "type": "automation.valve.valve",
+        "meta": {
+          "name": "FeedValve"
+        },
+        "position": {
+          "x": 360,
+          "y": 276,
+          "width": 48,
+          "height": 48
+        },
+        "props": {
+          "valveType": "digital",
+          "tag": "V01",
+          "hasTag": true
+        },
+        "propConfig": {
+          "props.open": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[OpenBridge_demo]Tutorials/pid-flow/FeedValveOpen",
+                "fallbackDelay": 2.5
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "automation.valve.valve",
+        "meta": {
+          "name": "DrainValve"
+        },
+        "position": {
+          "x": 600,
+          "y": 276,
+          "width": 48,
+          "height": 48
+        },
+        "props": {
+          "valveType": "digital",
+          "tag": "V02",
+          "hasTag": true
+        },
+        "propConfig": {
+          "props.open": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[OpenBridge_demo]Tutorials/pid-flow/DrainValveOpen",
+                "fallbackDelay": 2.5
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "automation.valve.valve",
+        "meta": {
+          "name": "BypassValve"
+        },
+        "position": {
+          "x": 360,
+          "y": 396,
+          "width": 48,
+          "height": 48
+        },
+        "props": {
+          "valveType": "digital",
+          "tag": "V03",
+          "hasTag": true
+        },
+        "propConfig": {
+          "props.open": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[OpenBridge_demo]Tutorials/pid-flow/BypassValveOpen",
+                "fallbackDelay": 2.5
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

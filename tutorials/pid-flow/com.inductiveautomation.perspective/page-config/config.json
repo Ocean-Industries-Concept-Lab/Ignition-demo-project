@@ -4,6 +4,10 @@
       "title": "OpenBridge P&ID screen: start",
       "viewPath": "Start"
     },
+    "/valves": {
+      "title": "OpenBridge P&ID screen: source and sink",
+      "viewPath": "Valves"
+    },
     "/finished": {
       "title": "OpenBridge P&ID screen: finished",
       "viewPath": "Finished"
