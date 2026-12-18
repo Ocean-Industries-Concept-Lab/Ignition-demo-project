@@ -1,0 +1,119 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1000,
+      "height": 552
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "padding": "16px",
+        "gap": "16px"
+      }
+    },
+    "children": [
+      {
+        "type": "openbridge.manual.card",
+        "meta": {
+          "name": "GeneratorCard"
+        },
+        "position": {
+          "basis": "200px",
+          "shrink": 0
+        },
+        "props": {
+          "hasTitle": true,
+          "title": "Generator"
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "GeneratorReadouts"
+            },
+            "props": {
+              "direction": "row",
+              "alignItems": "center",
+              "style": {
+                "padding": "16px",
+                "gap": "32px"
+              }
+            },
+            "children": [
+              {
+                "type": "navigation-instruments.readout.readout",
+                "meta": {
+                  "name": "Power"
+                },
+                "position": {
+                  "basis": "120px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "Power",
+                  "unit": "kW",
+                  "numberFormat": "#,##0",
+                  "size": "regular",
+                  "style": {
+                    "alignSelf": "center"
+                  }
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "type": "tag",
+                      "config": {
+                        "mode": "direct",
+                        "tagPath": "[OpenBridge_demo]Tutorials/app-shell/GeneratorPower",
+                        "fallbackDelay": 2.5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "navigation-instruments.readout.readout",
+                "meta": {
+                  "name": "Frequency"
+                },
+                "position": {
+                  "basis": "120px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "Frequency",
+                  "unit": "Hz",
+                  "numberFormat": "#,##0.0",
+                  "size": "regular",
+                  "style": {
+                    "alignSelf": "center"
+                  }
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "type": "tag",
+                      "config": {
+                        "mode": "direct",
+                        "tagPath": "[OpenBridge_demo]Tutorials/app-shell/GeneratorFrequency",
+                        "fallbackDelay": 2.5
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1000,
+      "height": 552
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "padding": "16px",
+        "gap": "16px"
+      }
+    },
+    "children": [
+      {
+        "type": "openbridge.manual.card",
+        "meta": {
+          "name": "EngineCard"
+        },
+        "position": {
+          "basis": "300px",
+          "shrink": 0
+        },
+        "props": {
+          "hasTitle": true,
+          "title": "Main engine"
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "EngineReadouts"
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "padding": "16px",
+                "gap": "32px"
+              }
+            },
+            "children": [
+              {
+                "type": "navigation-instruments.gauge-radial.gauge-radial",
+                "meta": {
+                  "name": "Speed"
+                },
+                "position": {
+                  "basis": "240px",
+                  "shrink": 0
+                },
+                "props": {
+                  "maxValue": 1000,
+                  "primaryTickmarkInterval": 250,
+                  "secondaryTickmarkInterval": 50,
+                  "showLabels": true,
+                  "hasReadout": true,
+                  "label": "Speed",
+                  "unit": "rpm"
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "type": "tag",
+                      "config": {
+                        "mode": "direct",
+                        "tagPath": "[OpenBridge_demo]Tutorials/app-shell/EngineSpeed",
+                        "fallbackDelay": 2.5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "navigation-instruments.readout.readout",
+                "meta": {
+                  "name": "Load"
+                },
+                "position": {
+                  "basis": "120px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "Load",
+                  "unit": "%",
+                  "numberFormat": "#,##0",
+                  "size": "regular",
+                  "style": {
+                    "alignSelf": "center"
+                  }
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "type": "tag",
+                      "config": {
+                        "mode": "direct",
+                        "tagPath": "[OpenBridge_demo]Tutorials/app-shell/EngineLoad",
+                        "fallbackDelay": 2.5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "navigation-instruments.readout.readout",
+                "meta": {
+                  "name": "Coolant"
+                },
+                "position": {
+                  "basis": "120px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "Coolant",
+                  "unit": "°C",
+                  "numberFormat": "#,##0.0",
+                  "size": "regular",
+                  "style": {
+                    "alignSelf": "center"
+                  }
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "type": "tag",
+                      "config": {
+                        "mode": "direct",
+                        "tagPath": "[OpenBridge_demo]Tutorials/app-shell/CoolantTemp",
+                        "fallbackDelay": 2.5
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "position": {
+              "basis": "240px",
+              "shrink": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

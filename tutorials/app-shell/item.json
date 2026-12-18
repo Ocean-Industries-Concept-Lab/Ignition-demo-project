@@ -1,0 +1,13 @@
+{
+  "id": "app-shell",
+  "kind": "tutorial",
+  "order": 2,
+  "title": "OpenBridge app shell",
+  "description": "Step-by-step tutorial: give a project a docked top bar and a navigation menu, add pages, group a page in a card and switch between the day, dusk and night palettes.",
+  "projectName": "OpenBridge_tutorial_app_shell",
+  "runnable": true,
+  "tags": "tags/tags.json",
+  "docsUrl": "https://docs.openstudio.no/tutorials/app-shell/",
+  "image": "preview.png",
+  "imageAlt": "An OpenBridge app with a top bar, the navigation menu open and a page of cards in the night palette"
+}
