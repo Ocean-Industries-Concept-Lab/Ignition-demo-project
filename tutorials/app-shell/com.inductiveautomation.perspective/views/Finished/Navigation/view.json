@@ -1,0 +1,50 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 320,
+      "height": 552
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "row"
+    },
+    "children": [
+      {
+        "type": "openbridge.manual.navbar",
+        "meta": {
+          "name": "NavigationBar"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "items": [
+            {
+              "label": "Overview",
+              "path": "/",
+              "icon": {
+                "path": "openbridge/home",
+                "useCssColor": false
+              }
+            },
+            {
+              "label": "Engine",
+              "path": "/engine",
+              "icon": {
+                "path": "openbridge/engine",
+                "useCssColor": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

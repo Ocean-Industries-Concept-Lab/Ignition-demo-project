@@ -161,6 +161,18 @@ class BuildCatalogTest(unittest.TestCase):
             catalog = json.loads(bundle.read("catalog.json"))
         self.assertEqual([item["id"] for item in catalog["items"]], ["full-demo"])
 
+    def test_sorts_by_order_then_id(self):
+        self.add_item("tutorials/b", item_json("b", "tutorial", "B", order=2))
+        self.add_item("tutorials/c", item_json("c", "tutorial", "C", order=1))
+        self.add_item("tutorials/a", item_json("a", "tutorial", "A"))
+        with self.built_bundle() as bundle:
+            catalog = json.loads(bundle.read("catalog.json"))
+        self.assertEqual([item["id"] for item in catalog["items"]], ["c", "b", "a"])
+
+    def test_rejects_invalid_order(self):
+        self.add_item("tutorials/a", item_json("a", "tutorial", "A", order="1"))
+        self.assert_rejected("order")
+
     def test_writes_legacy_full_demo_zip_with_project_json_at_root(self):
         self.add_item("demos/full-demo", item_json("full-demo", "demo", "Full_demo"))
         with self.built_bundle() as bundle:

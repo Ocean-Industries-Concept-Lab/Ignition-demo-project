@@ -43,6 +43,9 @@ scripts/            builds and tests the release bundle
    unique. `image`, `imageAlt`, `tags` and `docsUrl` are optional, but an image needs `imageAlt`.
    `docsUrl` must start with `https://`; it is shown as a link on the item's card
    ("Follow the tutorial" for a tutorial, "Read the docs" otherwise).
+   `order` (optional, a whole number from 1) sets the item's place among the items of its kind on
+   the Gateway's page: lowest first, then items without `order`, each group by `id`. Give a tutorial
+   the number it has in the docs' list of tutorials.
 
    A `runnable` item is installed with its inheritable flag off. `tags` is the path of a tag export
    in the item's `tags/` folder. An item with tags must be runnable. Its tags are imported into the

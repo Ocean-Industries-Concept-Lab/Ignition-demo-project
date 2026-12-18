@@ -81,6 +81,8 @@ def read_item(repo, folder, files):
         raise CatalogError(f"{folder}: imageAlt must be text")
     if "docsUrl" in item and not is_docs_url(item["docsUrl"]):
         raise CatalogError(f"{folder}: docsUrl must be an https:// URL")
+    if "order" in item and (type(item["order"]) is not int or item["order"] < 1):
+        raise CatalogError(f"{folder}: order must be a positive whole number")
     return item, tags, image
 
 
@@ -99,7 +101,12 @@ def read_items(repo, files):
             if item[field] in seen:
                 raise CatalogError(f"{folder}: duplicate {field} {item[field]}")
             seen.add(item[field])
-    return sorted(items, key=lambda entry: (KIND_ORDER.index(entry[1]["kind"]), entry[1]["id"]))
+    return sorted(items, key=sort_key)
+
+
+def sort_key(entry):
+    item = entry[1]
+    return (KIND_ORDER.index(item["kind"]), item.get("order", sys.maxsize), item["id"])
 
 
 def write_entry(archive, name, data):

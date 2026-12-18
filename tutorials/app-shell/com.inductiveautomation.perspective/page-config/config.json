@@ -1,0 +1,8 @@
+{
+  "pages": {
+    "/": {
+      "title": "Overview",
+      "viewPath": "Pages/Overview"
+    }
+  }
+}

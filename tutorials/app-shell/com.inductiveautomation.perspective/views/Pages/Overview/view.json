@@ -1,0 +1,210 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1000,
+      "height": 552
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "row",
+      "alignItems": "flex-start",
+      "style": {
+        "padding": "16px",
+        "gap": "16px"
+      }
+    },
+    "children": [
+      {
+        "type": "openbridge.manual.card",
+        "meta": {
+          "name": "TankCard"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "props": {
+          "hasTitle": true,
+          "title": "Fuel tank"
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "TankContent"
+            },
+            "props": {
+              "direction": "row",
+              "justify": "center",
+              "style": {
+                "padding": "16px",
+                "gap": "32px"
+              }
+            },
+            "children": [
+              {
+                "type": "automation.automation-tank.automation-tank",
+                "meta": {
+                  "name": "T01"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "tag": "T01",
+                  "hasCustomUnit": true,
+                  "unitText": "%",
+                  "style": {
+                    "maxHeight": 320
+                  }
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "type": "tag",
+                      "config": {
+                        "mode": "direct",
+                        "tagPath": "[OpenBridge_demo]Tutorials/app-shell/TankLevel",
+                        "fallbackDelay": 2.5
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "openbridge.manual.card",
+        "meta": {
+          "name": "PumpCard"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "props": {
+          "hasTitle": true,
+          "title": "Transfer pump"
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "PumpContent"
+            },
+            "props": {
+              "direction": "row",
+              "alignItems": "center",
+              "justify": "center",
+              "style": {
+                "padding": "16px",
+                "gap": "32px"
+              }
+            },
+            "children": [
+              {
+                "type": "automation.pump.pump",
+                "meta": {
+                  "name": "P01"
+                },
+                "position": {
+                  "basis": "48px",
+                  "shrink": 0
+                },
+                "props": {
+                  "hasTag": true,
+                  "tag": "P01",
+                  "showStatus": false
+                },
+                "propConfig": {
+                  "props.on": {
+                    "binding": {
+                      "type": "tag",
+                      "config": {
+                        "mode": "direct",
+                        "tagPath": "[OpenBridge_demo]Tutorials/app-shell/PumpRunning",
+                        "fallbackDelay": 2.5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "navigation-instruments.readout.readout",
+                "meta": {
+                  "name": "Flow"
+                },
+                "position": {
+                  "basis": "120px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "Flow",
+                  "unit": "m³/h",
+                  "numberFormat": "#,##0",
+                  "size": "regular",
+                  "style": {
+                    "alignSelf": "center"
+                  }
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "type": "tag",
+                      "config": {
+                        "mode": "direct",
+                        "tagPath": "[OpenBridge_demo]Tutorials/app-shell/Flow",
+                        "fallbackDelay": 2.5
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "navigation-instruments.readout.readout",
+                "meta": {
+                  "name": "Pressure"
+                },
+                "position": {
+                  "basis": "120px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "Pressure",
+                  "unit": "bar",
+                  "numberFormat": "#,##0.0",
+                  "size": "regular",
+                  "style": {
+                    "alignSelf": "center"
+                  }
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "type": "tag",
+                      "config": {
+                        "mode": "direct",
+                        "tagPath": "[OpenBridge_demo]Tutorials/app-shell/Pressure",
+                        "fallbackDelay": 2.5
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

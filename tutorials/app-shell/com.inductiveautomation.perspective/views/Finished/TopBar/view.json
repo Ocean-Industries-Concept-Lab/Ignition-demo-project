@@ -1,0 +1,45 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1000,
+      "height": 48
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "row"
+    },
+    "children": [
+      {
+        "type": "openbridge.manual.topbar",
+        "meta": {
+          "name": "TopBar"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "appName": "Vessel",
+          "bindNavMenuToDock": true,
+          "navDock": "nav"
+        },
+        "propConfig": {
+          "props.pageName": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "page.props.title"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
