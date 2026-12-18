@@ -19,6 +19,13 @@ The app is a maritime/industrial HMI built largely from **OpenBridge**, **automa
 **navigation-instruments** Perspective component modules (tanks, valves, motors, pumps, compasses,
 gauges).
 
+## Adding an item
+
+An item must run from one click on **Install** on the Gateway's OpenBridge page: no parent
+project, nothing set up by hand. The installer never overwrites an existing project: ask before
+removing an installed one, it may hold someone's work. Use the **`ignition-add-item` skill** to
+build an item and test it in the module through a local bundle.
+
 ## Editing → seeing your change (critical workflow)
 
 The Gateway serves Perspective from resources **loaded in memory**, not from disk per request. After
